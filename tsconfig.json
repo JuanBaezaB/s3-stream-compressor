@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    /* --- Core Modern Setup --- */
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    /* --- Build Output --- */
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "removeComments": true,
+    "declaration": true,
+     /* --- Strictness & Quality --- */
+    "strictNullChecks": true,
+    "forceConsistentCasingInFileNames": true,
+    "noImplicitAny": false,
+    "strictBindCallApply": false,
+    "noFallthroughCasesInSwitch": false,
+    /* --- Helpers --- */
+    "incremental": true,
+    "skipLibCheck": true,
+    "resolvePackageJsonExports": true,
+    "isolatedModules": true,
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["node_modules", "test", "dist"]
+}
