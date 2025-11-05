@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-const { exec } = require('child_process');
-const fs = require('fs');
-const pino = require('pino');
+import { exec } from 'child_process';
+import fs from 'fs';
+import pino from 'pino';
 
 // Configuración del logger con winston
 const logger = pino({
