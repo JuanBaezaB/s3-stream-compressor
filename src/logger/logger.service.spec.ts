@@ -1,5 +1,6 @@
 import { jest } from '@jest/globals';
 import type pino from 'pino';
+import type { LoggerOptions } from 'pino';
 import { Env } from '../config/env.js';
 // NO importamos LoggerService aquí
 
@@ -92,19 +93,30 @@ describe('LoggerService', () => {
 
     // Assert
     expect(mockPinoFunction).toHaveBeenCalledTimes(1);
-    expect(mockPinoFunction).toHaveBeenCalledWith({
+    const callArgs = mockPinoFunction.mock.calls[0]?.[0] as
+      | LoggerOptions
+      | undefined;
+    expect(callArgs).toBeDefined();
+
+    expect(callArgs).toMatchObject({
       level: 'debug',
-      timestamp: mockPino.stdTimeFunctions.isoTime as jest.Mock,
-      transport: {
-        target: 'pino-pretty',
-        options: {
-          colorize: true,
-          translateTime: false,
-          ignore: 'pid,hostname',
-          singleLine: false,
-        },
-      },
+      timestamp: mockPino.stdTimeFunctions.isoTime,
     });
+
+    expect(callArgs).toHaveProperty('formatters');
+    if (
+      callArgs &&
+      callArgs.formatters &&
+      typeof callArgs.formatters === 'object'
+    ) {
+      const formatters = callArgs.formatters;
+      expect(formatters).toHaveProperty('level');
+      if ('level' in formatters && typeof formatters.level === 'function') {
+        // Verificar que la función funciona correctamente
+        const result = formatters.level('info');
+        expect(result).toEqual({ level: 'INFO' });
+      }
+    }
   });
 
   test('debe llamar a logger.info con el mensaje', () => {

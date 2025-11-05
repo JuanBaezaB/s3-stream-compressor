@@ -6,6 +6,6 @@
     "jest.*",
     "**/*.spec.ts",
     "**/*.test.ts",
-    "src/local.ts"
+    "src/local.ts",
   ]
 }

@@ -8,13 +8,9 @@ export class LoggerService {
     const options: LoggerOptions = {
       level: config.LOG_LEVEL,
       timestamp: pino.stdTimeFunctions.isoTime,
-      transport: {
-        target: 'pino-pretty',
-        options: {
-          colorize: true,
-          translateTime: false,
-          ignore: 'pid,hostname',
-          singleLine: false,
+      formatters: {
+        level: (label) => {
+          return { level: label.toUpperCase() };
         },
       },
     };
